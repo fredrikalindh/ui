@@ -78,17 +78,10 @@ const externalProjects = [
 ];
 
 export default function Home() {
-  const allPages = source
-    .getPages()
-    .filter((page) => {
-      // Filter out unpublished pages
-      return page.data.published !== false;
-    })
-    .sort(
-      (a, b) =>
-        new Date(b.data.date ?? "").getTime() -
-        new Date(a.data.date ?? "").getTime()
-    );
+  const allPages = source.getPages().filter((page) => {
+    // Filter out unpublished pages
+    return page.data.published !== false;
+  });
 
   const mdxPages = allPages.map((page) => ({
     title: page.data.title,
@@ -102,8 +95,10 @@ export default function Home() {
     mediaMeta: page.data.image ? getMediaMeta(page.data.image) : undefined,
   }));
 
-  // Combine MDX pages with external projects
-  const pages = [...mdxPages, ...externalProjects];
+  const pages = [...mdxPages, ...externalProjects].sort(
+    (a, b) =>
+      new Date(b.date ?? "").getTime() - new Date(a.date ?? "").getTime()
+  );
 
   return (
     <div className="mx-auto max-w-7xl flex flex-col min-h-svh px-4 sm:px-6 pt-12 sm:pt-16 pb-8">
