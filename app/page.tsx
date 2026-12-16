@@ -21,6 +21,17 @@ function getMediaMeta(src: string): MediaMeta | undefined {
 
 const externalProjects = [
   {
+    title: "Introducing Projects",
+    description: "",
+    url: "https://cursor.com/blog/projects",
+    image: "/projects.webp",
+    date: "2026-09-10",
+    tags: ["Writing"],
+    theme: "light" as const,
+    buttonLabel: "Read on Cursor",
+    mediaMeta: getMediaMeta("/projects.webp"),
+  },
+  {
     title: "ASI",
     description: "",
     url: "https://asi.review/",
